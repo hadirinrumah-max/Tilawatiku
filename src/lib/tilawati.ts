@@ -318,6 +318,199 @@ export const POKOK_BAHASAN: Record<string, PokokBahasan[]> = {
   ],
 };
 
+// ---------------------------------------------------------------------------
+// Latihan umum per jilid (~/workspace/guru-ngaji-app/materi-latihan-umum-jilid-1-5.md)
+// Disusun mengikuti urutan pokok bahasan tiap jilid. BUKAN salinan isi buku
+// Tilawati — contoh bacaan memakai huruf, kata, dan ayat umum yang biasa
+// dipakai belajar Al-Qur'an. Buku fisik tetap jadi pegangan utama; aplikasi
+// hanya merujuk "Jilid X halaman Y" sesuai nomor halaman di modul Materi.
+// ---------------------------------------------------------------------------
+
+export interface LatihanItem {
+  judul: string;
+  isi: string;
+}
+
+export interface LatihanUmum {
+  tujuan: string;
+  latihan: LatihanItem[];
+  seringSalah: string[];
+  cekSiap: string;
+}
+
+export const LATIHAN_UMUM: Record<string, LatihanUmum> = {
+  "1": {
+    tujuan:
+      "Santri mengenal semua huruf hijaiyah, membunyikannya dengan fathah yang benar, dan bisa membaca huruf yang bersambung.",
+    latihan: [
+      {
+        judul: "Huruf tunggal berfathah (tidak bersambung)",
+        isi: "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي — berharakat fathah: بَ تَ ثَ جَ حَ خَ دَ ذَ رَ زَ سَ شَ صَ ضَ طَ ظَ عَ غَ فَ قَ كَ لَ مَ نَ هَـ وَ يَ. Latihan acak: guru/santri menunjuk huruf secara acak, santri membunyikan tanpa mengeja.",
+      },
+      {
+        judul: "Huruf bersambung berfathah",
+        isi: "بَ + تَ + بَ → بَتَبَ · كَ + تَ + بَ → كَتَبَ · دَ + رَ + سَ → دَرَسَ · جَ + لَ + سَ → جَلَسَ · شَ + رَ + بَ → شَرَبَ · نَ + صَ + رَ → نَصَرَ. Baca kata utuh (jangan dieja huruf per huruf), ulangi 3× sampai lancar.",
+      },
+      {
+        judul: "Huruf asli dan angka Arab",
+        isi: "Huruf asli: kenali bentuk huruf tanpa harakat, lalu sebutkan namanya. Angka Arab ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ١٠ — wahid, itsnain, tsalatsah, arba'ah, khamsah, sittah, sab'ah, tsamaniyah, tis'ah, 'asyarah. Latihan: tulis angka Arab 1–10, lalu baca berurutan dan acak.",
+      },
+    ],
+    seringSalah: [
+      "Huruf yang mirip tertukar: ب ت ث · ج ح خ · د ذ · ر ز · س ش · ص ض · ط ظ · ع غ · ف ق.",
+      "Fathah dibaca panjang seperti mad — fathah itu pendek, satu ketukan.",
+      "Huruf bersambung dibaca putus-putus seperti masih dieja.",
+    ],
+    cekSiap:
+      "Santri bisa membaca huruf dan kata berfathah (bersambung dan tidak) secara acak selama ±5 menit, tartil, tanpa mengeja. Standar nilai munaqosyah Jilid 1: Fashohah 45/35, Tajwid 50/40.",
+  },
+  "2": {
+    tujuan:
+      "Santri membedakan tiga harakat, membaca tanwin dengan benar, dan memanjangkan bacaan satu alif di tempatnya.",
+    latihan: [
+      {
+        judul: "Tiga harakat",
+        isi: "بَ بِ بُ · تَ تِ تُ · كَ كِ كُ · سَ سِ سُ · مَ مِ مُ. Kata: كَتَبَ — كُتِبَ — كِتَابٌ · عَلِمَ — عُلِمَ · سَمِعَ — سُمِعَ. Satu kata dibaca tiga kali dengan harakat berbeda, perhatikan perubahan bunyi.",
+      },
+      {
+        judul: "Tanwin",
+        isi: "Fathatain: كِتَابًا — بَيْتًا · Kasratain: كِتَابٍ — بَيْتٍ · Dhommatain: كِتَابٌ — بَيْتٌ. Baca kata dengan tanwin di akhir, dengarkan bunyi “n” yang muncul, jangan ditambah huruf nun. Kata umum: مُحَمَّدٌ — رَسُولٌ — كَرِيمٌ — عَظِيمٌ — حَكِيمٌ.",
+      },
+      {
+        judul: "Bentuk-bentuk ta'",
+        isi: "Ta' marbuthah (ة): dibaca “h” saat waqaf, “t” saat washal — مَدْرَسَةٌ → waqaf: مَدْرَسَهْ. Ta' mabsuthah (ت): tetap “t” — بَيْتٌ — زَيْتٌ. Baca kata berakhiran ة dengan waqaf dan washal, rasakan bedanya.",
+      },
+      {
+        judul: "Bacaan panjang satu alif",
+        isi: "Fathah + alif: بَا — تَا — كَا — قَالَ — كَانَ — مَا · Kasrah + ya': بِي — تِي — فِي — الَّذِي · Dhommah + wawu: بُو — تُو — كُو — يَقُولُ — نُورٌ. Bandingkan بَ (pendek) dengan بَا (panjang satu alif) — panjangnya dua ketukan, tidak lebih.",
+      },
+    ],
+    seringSalah: [
+      "Tanwin dibaca seperti nun mati yang berat, atau malah hilang bunyi “n”-nya.",
+      "Bacaan panjang dibaca terlalu panjang (lebih dari satu alif) atau terlalu pendek seperti harakat biasa.",
+      "Dhommah diikuti wawu sukun dibaca pendek.",
+    ],
+    cekSiap:
+      "Santri bisa membaca kalimat tiga harakat, tanwin, dan bacaan panjang satu alif secara acak ±5 menit, tartil. Standar nilai sama dengan Jilid 1 (Fashohah 45/35, Tajwid 50/40).",
+  },
+  "3": {
+    tujuan:
+      "Santri membaca huruf sukun dengan makhraj yang tepat, mengenal bacaan lin (fathah + wawu/ya' sukun), dan mulai membaca dengan lagu Rost.",
+    latihan: [
+      {
+        judul: "Sukun per huruf",
+        isi: "Lam sukun: قُلْ — هَلْ — الْحَمْدُ · Mim sukun: لَمْ — كَمْ — أَمْ · Sin sukun: يَسْـ — اِسْمٌ · Syin sukun: يَشْـ — عَشْرٌ · Ra' sukun: اِرْجِعْ — قُرْآنٌ · Hamzah sukun: يَأْكُلُ — مُؤْمِنٌ · 'Ain sukun: يَعْلَمُ — مَعْ · Ta' sukun: يَتْـ — أَتْقَى. Baca kata, berhenti sejenak di huruf sukun, lalu lanjut — jangan menambah harakat pada huruf sukun.",
+      },
+      {
+        judul: "Bacaan lin (fathah + wawu/ya' sukun)",
+        isi: "Fathah + wawu sukun: خَوْفٌ — يَوْمٌ — قَوْلٌ — سَوْفَ · Fathah + ya' sukun: بَيْتٌ — خَيْرٌ — عَيْنٌ — لَيْلٌ. Bunyikan wawu/ya' sukun dengan lembut (lin), jangan dipanjangkan seperti mad dan jangan dibaca seperti harakat.",
+      },
+      {
+        judul: "Sukun huruf-huruf lain",
+        isi: "Fa': يَفْعَلُ — Dzal: يَذْهَبُ — Dha': يَضْرِبُ · Tsa': يَثْبُتُ — Kha': يَخْرُجُ — Kho': يَخْشَى · Ghain: يَغْفِرُ — Za': يَزْدَادُ — Shad: يَصْبِرُ — Kaf: يَكْتُبُ — Ha': يَهْدِي — Dhad: يَضِلُّ. Baca bergiliran, satu huruf sukun satu baris, sampai makhrajnya mantap.",
+      },
+      {
+        judul: "Membaca dengan lagu Rost",
+        isi: "Rumus dasar (1 baris): turun, atau datar–naik–turun. 2 baris: naik–turun. 3 baris: datar–naik–turun. Latihan: baca tiga baris latihan sukun di atas dengan pola datar–naik–turun, suara lantang dan tenang. Mulai Jilid 3, bidang Suara & Lagu ikut dinilai di munaqosyah (nilai 7/5).",
+      },
+    ],
+    seringSalah: [
+      "Huruf sukun diberi harakat (mis. قُلْ dibaca قُلَ).",
+      "Lin dibaca seperti mad (خَوْفٌ dipanjangkan) atau seperti huruf berharakat biasa.",
+      "Lagu Rost tidak konsisten — nada naik-turunnya hilang saat fokus ke tajwid.",
+    ],
+    cekSiap:
+      "Santri bisa membaca huruf sukun dan bacaan lin secara acak ±5 menit dengan lagu Rost. Standar nilai Jilid 3: Fashohah 35/25, Tajwid 45/35, Suara & Lagu 7/5.",
+  },
+  "4": {
+    tujuan:
+      "Santri membaca tasydid dengan tekanan yang benar, membedakan mad wajib dan mad jaiz, mewaqafkan dengan benar, dan membaca lafzhul jalalah dengan tepat.",
+    latihan: [
+      {
+        judul: "Tasydid",
+        isi: "Huruf bertasydid dibaca dobel (ditekan, dua ketukan): رَبَّ — شَدَّ — مَدَّ · عَلَّمَ — قَدَّمَ — سَبَّحَ. Nun bertasydid (ghunnah): إِنَّ — أَنَّ — مِنَّةٌ — جَنَّةٌ · Mim bertasydid (ghunnah): أُمَّ — عَمَّ — ثُمَّ. Bandingkan عَلِمَ (tanpa tasydid) dengan عَلَّمَ (bertasydid) — dengarkan tekanannya.",
+      },
+      {
+        judul: "Mad wajib dan mad jaiz",
+        isi: "Mad wajib muttashil (mad + hamzah satu kata): جَاءَ — سَمَاءٌ — سُوءٌ — dibaca 4–5 harakat. Mad jaiz munfashil (mad di akhir kata + hamzah di awal kata berikut): بِمَا أُنْزِلَ — قَالُوا آمَنَّا — dibaca 2, 4, atau 5 harakat. Baca kata mad wajib dengan panjang yang konsisten, jangan berubah-ubah di tengah bacaan.",
+      },
+      {
+        judul: "Lafzhul jalalah",
+        isi: "Dibaca tebal (tafkhim) bila sebelumnya fathah/dhommah: قَالَ اللهُ — رَسُولُ اللهِ. Dibaca tipis (tarqiq) bila sebelumnya kasrah: بِسْمِ اللهِ — عَبْدِ اللهِ. Baca pasangan kata di atas, rasakan tebal-tipisnya lafazh Allah.",
+      },
+      {
+        judul: "Idgham syamsi dan ikhfa'",
+        isi: "Alif lam syamsiyah: lam tidak dibaca, huruf sesudahnya bertasydid — الشَّمْسُ — النَّاسُ — الرَّحْمَنُ. Ikhfa' hakiki (nun sukun/tanwin bertemu 15 huruf ikhfa'): مِنْ شَرِّ — أَنْ تَعْبُدُوا — كُنْتُمْ. Baca dengan ghunnah yang samar (ikhfa'), jangan ditegaskan seperti idhar.",
+      },
+      {
+        judul: "Waqaf dan ibtida'",
+        isi: "Waqaf di akhir ayat: tanwin fathah menjadi mad (satu alif) — عَلِيمًا → عَلِيمَا. Waqaf di ta' marbuthah: menjadi “h” — مَدْرَسَةٌ → مَدْرَسَهْ. Ibtida': mulai kembali dari kata yang maknanya utuh, bukan dari tengah susunan yang menggantung. Baca satu ayat pendek, berhenti di tempat waqaf yang benar, lalu ulangi dari awal ayat.",
+      },
+    ],
+    seringSalah: [
+      "Tasydid dibaca seperti huruf biasa (tanpa tekanan).",
+      "Mad wajib dibaca pendek seperti mad thabi'i, atau mad jaiz dibaca terlalu panjang tidak konsisten.",
+      "Lafzhul jalalah selalu dibaca tebal, padahal setelah kasrah harus tipis.",
+      "Berhenti di tengah ayat lalu memulai dari kata yang maknanya menggantung.",
+    ],
+    cekSiap:
+      "Santri bisa membaca tasydid, mad, lafzhul jalalah, dan ikhfa' secara acak ±5 menit dengan waqaf yang benar dan lagu Rost. Standar nilai Jilid 4: Fashohah 30/20, Tajwid 50/40, Suara & Lagu 7/5. Mulai Jilid 4, bidang Fashohah juga menilai Al-Waqfu wal Ibtida'.",
+  },
+  "5": {
+    tujuan:
+      "Santri menguasai seluruh hukum nun sukun/tanwin dan mim sukun, membaca qalqalah dengan pantulan yang benar, dan memahami tanda waqaf. Jilid 5 adalah jilid terakhir sebelum santri masuk Jilid 6 / Al-Qur'an.",
+    latihan: [
+      {
+        judul: "Idgham bighunnah (nun/tanwin + ي و م ن)",
+        isi: "مَنْ يَعْمَلْ — مَنْ وَجَدَ — مِنْ مَاءٍ — مِنْ نِعْمَةٍ. Leburkan nun ke huruf berikutnya dengan ghunnah (dengung) dua harakat, jangan putus.",
+      },
+      {
+        judul: "Qalqalah",
+        isi: "Huruf qalqalah: ق ط ب ج د — dibaca memantul bila sukun. Qalqalah shughra (di tengah kata): يَقْطَعُ — يَجْعَلُ — اِقْرَأْ · Qalqalah kubra (di akhir kata saat waqaf): الْحَقُّ → الْحَقْ — خَلَقَ → خَلَقْ. Baca kata qalqalah, dengarkan pantulannya — jelas tapi tidak berlebihan.",
+      },
+      {
+        judul: "Iqlab (nun/tanwin + ب)",
+        isi: "Nun berubah menjadi mim dengan ghunnah: مِنْ بَعْدِ — أَنْبِتْنَا — سَمِيعٌ بَصِيرٌ. Baca, tutup bibir seperti bunyi “m” saat bertemu ba'.",
+      },
+      {
+        judul: "Mim sukun",
+        isi: "Idgham mimi (mim + mim): لَهُمْ مَا — عَلَيْهِمْ مُؤْمِنُونَ · Ikhfa' syafawi (mim + ba'): هُمْ بِهِ — تَرْمِيهِمْ بِحِجَارَةٍ · Idhar syafawi (mim + huruf lain): لَهُمْ فِيهَا — عَلَيْهِمْ غَيْرِ. Baca tiga kelompok di atas bergantian, bedakan mana yang didengungkan dan mana yang jelas.",
+      },
+      {
+        judul: "Idgham bilaghunnah dan idhar halqi",
+        isi: "Bilaghunnah (nun/tanwin + ل ر, tanpa ghunnah): مِنْ رَبِّهِمْ — مِنْ لَدُنْهُ · Idhar halqi (nun/tanwin + huruf halqi ا هـ ع ح غ خ, dibaca jelas): مِنْ عِلْمٍ — مِنْ خَوْفٍ — عَذَابٌ أَلِيمٌ. Bandingkan مِنْ رَبِّهِمْ (lebur, tanpa dengung) dengan مِنْ عِلْمٍ (jelas, nun terdengar).",
+      },
+      {
+        judul: "Mad lazim dan tanda waqaf",
+        isi: "Mad lazim mutsaqqal kalimi: kata dengan mad diikuti tasydid — الضَّالِّينَ — الْحَاقَّةُ — dibaca 6 harakat. Huruf muqaththa'ah di awal surah: الم — الر — طسم — dibaca per huruf dengan mad lazim harfi di tempatnya. Tanda waqaf: م (wajib berhenti), لا (dilarang berhenti), ج (boleh berhenti/terus, berhenti lebih utama), صلى (boleh terus, terus lebih utama), قلى (boleh berhenti, berhenti lebih utama). Baca awal surah pendek yang diawali huruf muqaththa'ah, lalu berhenti di tanda waqaf yang benar.",
+      },
+    ],
+    seringSalah: [
+      "Idgham bighunnah dibaca tanpa ghunnah, atau idgham bilaghunnah malah didengungkan.",
+      "Qalqalah tidak memantul, atau pantulannya berlebihan seperti menambah harakat.",
+      "Iqlab tidak berubah menjadi mim.",
+      "Mad lazim dibaca seperti mad biasa (terlalu pendek).",
+    ],
+    cekSiap:
+      "Santri bisa membaca seluruh hukum nun dan mim, qalqalah, dan mad lazim secara acak ±5 menit dengan waqaf dan lagu Rost yang benar. Standar nilai Jilid 5: Fashohah 30/20, Tajwid 50/40, Suara & Lagu 7/5. Setelah lulus Jilid 5, santri masuk Jilid 6 / Al-Qur'an.",
+  },
+  "6": {
+    tujuan:
+      "Jilid 6 tidak punya pokok bahasan sendiri — santri yang lulus Jilid 5 langsung membaca Al-Qur'an (mushaf pojok standar), dimulai dari juz 1 dan juz-juz pendek, lalu masuk kelompok tadarus per juz.",
+    latihan: [
+      {
+        judul: "Membaca mushaf dengan tartil",
+        isi: "Baca mushaf dengan tartil, menjaga hukum-hukum Jilid 1–5 dalam bacaan yang lebih panjang, dan membiasakan waqaf–ibtida' yang benar.",
+      },
+    ],
+    seringSalah: [
+      "Hukum-hukum Jilid 1–5 (tasydid, mad, idgham, qalqalah) hilang saat membaca ayat yang panjang.",
+    ],
+    cekSiap:
+      "Munaqosyah kenaikan juz bersifat evaluasi dan rekomendasi penguatan, bukan penentu naik/tidak — mengikuti munaqosyah Al-Qur'an, bukan munaqosyah Jilid 6 khusus.",
+  },
+};
+
 /** Cara menyampaikan (File 8): jilid 1 = contoh → tirukan; jilid 2–5 = penjelasan singkat, jelas, menyenangkan. */
 export const CARA_MENYAMPAIKAN: Record<string, string> = {
   "1": "Guru memberi contoh bacaan, lalu santri menirukan.",

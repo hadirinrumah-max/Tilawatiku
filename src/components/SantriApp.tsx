@@ -21,6 +21,7 @@ import {
   type Santri,
 } from "@/components/shared";
 import {
+  LATIHAN_UMUM,
   MUNAQOSYAH_PAUD,
   PAUD_PERIODE,
   STRUKTUR_PAUD_45_MENIT,
@@ -378,20 +379,55 @@ function TabLagu({ santri }: { santri: Santri }) {
           </div>
         </Card>
       ) : (
-        <Card>
-          <SectionTitle>Pokok Bahasan {labelJilid(santri.jilidSaatIni)}</SectionTitle>
-          <ul className="space-y-2 text-lg">
-            {pokok.map((p) => (
-              <li key={p.id} className="flex justify-between gap-4 rounded-xl bg-gray-50 px-4 py-3">
-                <span>{p.topik}</span>
-                <span className="shrink-0 font-semibold">hal. {p.halaman}</span>
-              </li>
-            ))}
-          </ul>
-          {pokok.length === 0 && santri.jilidSaatIni === "6" && (
-            <p className="text-lg text-gray-600">Jilid 6 mengikuti munaqosyah Al-Qur&apos;an.</p>
+        <>
+          <Card>
+            <SectionTitle>Pokok Bahasan {labelJilid(santri.jilidSaatIni)}</SectionTitle>
+            <ul className="space-y-2 text-lg">
+              {pokok.map((p) => (
+                <li key={p.id} className="flex justify-between gap-4 rounded-xl bg-gray-50 px-4 py-3">
+                  <span>{p.topik}</span>
+                  <span className="shrink-0 font-semibold">hal. {p.halaman}</span>
+                </li>
+              ))}
+            </ul>
+            {pokok.length === 0 && santri.jilidSaatIni === "6" && (
+              <p className="text-lg text-gray-600">Jilid 6 mengikuti munaqosyah Al-Qur&apos;an.</p>
+            )}
+          </Card>
+          {LATIHAN_UMUM[String(santri.jilidSaatIni)] && (
+            <Card>
+              <SectionTitle>Latihan Umum {labelJilid(santri.jilidSaatIni)}</SectionTitle>
+              <p className="mb-3 text-lg text-gray-600">
+                Latihan umum — bukan salinan isi buku. Buku fisik tetap jadi
+                pegangan utama; latihan di rumah, lalu rekam suaramu di tab Rekam Suara.
+              </p>
+              <p className="mb-4 text-lg text-gray-700">
+                <span className="font-bold">Tujuan:</span>{" "}
+                {LATIHAN_UMUM[String(santri.jilidSaatIni)].tujuan}
+              </p>
+              <div className="space-y-4">
+                {LATIHAN_UMUM[String(santri.jilidSaatIni)].latihan.map((l) => (
+                  <div key={l.judul} className="rounded-xl bg-gray-50 px-4 py-3">
+                    <p className="text-lg font-bold">{l.judul}</p>
+                    <p className="mt-1 text-lg leading-relaxed text-gray-700" dir="auto">
+                      {l.isi}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <h3 className="mb-2 mt-6 text-xl font-bold">Yang sering salah</h3>
+              <ul className="list-disc space-y-1 pl-6 text-lg text-gray-700">
+                {LATIHAN_UMUM[String(santri.jilidSaatIni)].seringSalah.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+              <h3 className="mb-2 mt-6 text-xl font-bold">Cek siap munaqosyah</h3>
+              <p className="text-lg text-gray-700">
+                {LATIHAN_UMUM[String(santri.jilidSaatIni)].cekSiap}
+              </p>
+            </Card>
           )}
-        </Card>
+        </>
       )}
     </div>
   );

@@ -29,6 +29,7 @@ import {
   CARA_MENYAMPAIKAN,
   hitungMunaqosyah,
   LABEL_KEPUTUSAN,
+  LATIHAN_UMUM,
   MUNAQOSYAH_PAUD,
   PAUD_PERIODE,
   STANDAR_MUNAQOSYAH,
@@ -1155,6 +1156,37 @@ function TabMateri() {
             <li key={t}>{t}</li>
           ))}
         </ul>
+      </Card>
+
+      <Card>
+        <SectionTitle>Latihan Umum Jilid {jilid}</SectionTitle>
+        <p className="mb-3 text-lg text-gray-600">
+          Latihan umum — bukan salinan isi buku Tilawati. Buku fisik tetap jadi
+          pegangan utama; santri latihan di rumah dengan fitur rekam suara, guru
+          memberi catatan lanjut/ulang. Satu sesi idealnya 10–15 menit, tartil,
+          dengan lagu Rost.
+        </p>
+        <p className="mb-4 text-lg text-gray-700">
+          <span className="font-bold">Tujuan:</span> {LATIHAN_UMUM[jilid].tujuan}
+        </p>
+        <div className="space-y-4">
+          {LATIHAN_UMUM[jilid].latihan.map((l) => (
+            <div key={l.judul} className="rounded-xl bg-gray-50 px-4 py-3">
+              <p className="text-lg font-bold">{l.judul}</p>
+              <p className="mt-1 text-lg leading-relaxed text-gray-700" dir="auto">
+                {l.isi}
+              </p>
+            </div>
+          ))}
+        </div>
+        <h3 className="mb-2 mt-6 text-xl font-bold">Yang sering salah</h3>
+        <ul className="list-disc space-y-1 pl-6 text-lg text-gray-700">
+          {LATIHAN_UMUM[jilid].seringSalah.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+        <h3 className="mb-2 mt-6 text-xl font-bold">Cek siap munaqosyah</h3>
+        <p className="text-lg text-gray-700">{LATIHAN_UMUM[jilid].cekSiap}</p>
       </Card>
 
       <Card>
