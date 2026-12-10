@@ -1,0 +1,1 @@
+ALTER TABLE "rencana_pertemuan" ALTER COLUMN "huruf_paud" SET DATA TYPE varchar(120);

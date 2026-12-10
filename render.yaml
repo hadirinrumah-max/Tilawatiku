@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: tilawatiku
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    # Migrasi database dijalankan otomatis sebelum deploy.
+    preDeployCommand: npm run db:migrate
+    startCommand: npm run start
+    envVars:
+      - key: DATABASE_URL
+        # Isi dari dashboard Render setelah deploy pertama,
+        # atau hubungkan ke Neon lewat "Add Environment Variable".
+        sync: false
+      - key: NODE_ENV
+        value: production
