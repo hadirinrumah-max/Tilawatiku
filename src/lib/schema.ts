@@ -34,7 +34,10 @@ export const santri = pgTable("santri", {
   /** "L" atau "P". */
   jenisKelamin: varchar("jenis_kelamin", { length: 1 }).notNull().default("L"),
   tempatLahir: varchar("tempat_lahir", { length: 80 }).notNull().default(""),
-  tanggalLahir: varchar("tanggal_lahir", { length: 10 }).notNull().default(""),
+  /** Disimpan ISO (YYYY-MM-DD) bila bisa dinormalisasi; dilebarkan ke 20
+   * supaya tanggal yang diketik bebas (mis. "12 Juni 2022") tidak ditolak
+   * database sebelum sempat dinormalisasi API (lihat normalisasiTanggal). */
+  tanggalLahir: varchar("tanggal_lahir", { length: 20 }).notNull().default(""),
   alamat: varchar("alamat", { length: 250 }).notNull().default(""),
   kota: varchar("kota", { length: 80 }).notNull().default(""),
   noTelpWali: varchar("no_telp_wali", { length: 30 }).notNull().default(""),

@@ -2,7 +2,7 @@ import { asc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { santri } from "@/lib/schema";
 import { hashPin, pinValid } from "@/lib/auth";
-import { err, ok, readJson, toInt, toStr } from "@/lib/api-helpers";
+import { err, normalisasiTanggal, ok, pesanDb, readJson, toInt, toStr } from "@/lib/api-helpers";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +38,11 @@ export async function POST(req: Request) {
     const pin = toStr(body.pin).trim();
     if (!nama) return err("Nama santri wajib diisi");
     if (!pinValid(pin, 4, 4)) return err("PIN santri harus 4 digit angka");
+    const tglLahir = normalisasiTanggal(body.tanggalLahir);
+    if (tglLahir === null)
+      return err(
+        "Format tanggal lahir tidak dikenali. Pilih dari kalender atau ketik seperti 12/06/2022",
+      );
     const jilid = toStr(body.jilidSaatIni, "1").trim() || "1";
     const db = getDb();
     const inserted = await db
@@ -46,7 +51,7 @@ export async function POST(req: Request) {
         nama,
         jenisKelamin: toStr(body.jenisKelamin, "L") === "P" ? "P" : "L",
         tempatLahir: toStr(body.tempatLahir),
-        tanggalLahir: toStr(body.tanggalLahir),
+        tanggalLahir: tglLahir,
         alamat: toStr(body.alamat),
         kota: toStr(body.kota),
         noTelpWali: toStr(body.noTelpWali),
@@ -64,6 +69,6 @@ export async function POST(req: Request) {
       .returning();
     return ok(publik(inserted[0]), 201);
   } catch (e) {
-    return err(e instanceof Error ? e.message : "Gagal menambah santri", 500);
+    return err(pesanDb(e, "Gagal menambah santri"), 500);
   }
 }

@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { santri } from "@/lib/schema";
-import { err, ok, readJson, toInt, toStr } from "@/lib/api-helpers";
+import { err, normalisasiTanggal, ok, pesanDb, readJson, toInt, toStr } from "@/lib/api-helpers";
 
 export const dynamic = "force-dynamic";
 
@@ -44,7 +44,14 @@ export async function PUT(
     if (body.jenisKelamin !== undefined)
       patch.jenisKelamin = toStr(body.jenisKelamin) === "P" ? "P" : "L";
     if (body.tempatLahir !== undefined) patch.tempatLahir = toStr(body.tempatLahir);
-    if (body.tanggalLahir !== undefined) patch.tanggalLahir = toStr(body.tanggalLahir);
+    if (body.tanggalLahir !== undefined) {
+      const tglLahir = normalisasiTanggal(body.tanggalLahir);
+      if (tglLahir === null)
+        return err(
+          "Format tanggal lahir tidak dikenali. Pilih dari kalender atau ketik seperti 12/06/2022",
+        );
+      patch.tanggalLahir = tglLahir;
+    }
     if (body.alamat !== undefined) patch.alamat = toStr(body.alamat);
     if (body.kota !== undefined) patch.kota = toStr(body.kota);
     if (body.noTelpWali !== undefined) patch.noTelpWali = toStr(body.noTelpWali);
@@ -66,7 +73,7 @@ export async function PUT(
     if (updated.length === 0) return err("Santri tidak ditemukan", 404);
     return ok(publik(updated[0]));
   } catch (e) {
-    return err(e instanceof Error ? e.message : "Gagal mengubah santri", 500);
+    return err(pesanDb(e, "Gagal mengubah santri"), 500);
   }
 }
 

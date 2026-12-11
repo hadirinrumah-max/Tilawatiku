@@ -269,7 +269,7 @@ function TabSantri({
             <Field label="Tempat lahir">
               <input className={inputCls} value={form.tempatLahir} onChange={(e) => set("tempatLahir", e.target.value)} />
             </Field>
-            <Field label="Tanggal lahir">
+            <Field label="Tanggal lahir" hint="Pilih dari kalender, atau ketik 12/06/2022">
               <input type="date" className={inputCls} value={form.tanggalLahir} onChange={(e) => set("tanggalLahir", e.target.value)} />
             </Field>
           </div>
