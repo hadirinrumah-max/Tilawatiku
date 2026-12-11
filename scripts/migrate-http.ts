@@ -45,7 +45,10 @@ async function migrate() {
       .map((s) => s.trim())
       .filter(Boolean);
     for (const stmt of statements) {
-      await sql.query(stmt);
+      // Gaya pemanggilan fungsi — BUKAN sql.query(): paket
+      // @neondatabase/serverless dipin di 0.10.4 (lihat src/lib/db.ts),
+      // dan .query() baru ada di 1.x.
+      await sql(stmt);
     }
     console.log(`Migrasi ${file}: ${statements.length} statement OK`);
   }

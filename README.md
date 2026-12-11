@@ -72,7 +72,44 @@ npm run dev            # buka http://localhost:3000
 > data kurikulum: `npm run db:seed -- --clear` (data guru/santri tidak ikut
 > terhapus).
 
+## Deploy gratis (Koyeb + Neon) — dianjurkan
+
+Tumpukan ini dipilih karena gratis, tanpa kartu kredit, dan boleh dipakai
+komersial bila nanti dijual:
+
+| Bagian | Layanan | Paket gratis |
+|---|---|---|
+| Aplikasi (Node.js) | Koyeb Web Service (nano) | Free — 0,1 vCPU, 512 MB RAM; tidur setelah 1 jam tanpa trafik |
+| Database Postgres | Neon | Free — 1 GB/proyek, compute tidur setelah 5 menit idle lalu bangun sendiri |
+
+**Kenapa Koyeb, bukan Render:** Render mewajibkan kartu kredit tersimpan
+untuk verifikasi (otorisasi $1) meski paket gratis — dan kartu debit
+Indonesia sering ditolak. Koyeb tidak minta kartu sama sekali (daftar
+dengan email/GitHub). Jangan pakai Postgres gratis Koyeb — hanya 5 jam
+aktif/bulan dan kedaluwarsa 90 hari; database tetap di Neon.
+
+**Pengaturan deploy (dashboard Koyeb):** Web Service → GitHub →
+repo `hadirinrumah-max/tilawatiku`, branch `main`, Builder **Buildpack**,
+Build command `npm install && npm run build`, Run command `npm run start`,
+Instance **nano (Free)**, Region **Frankfurt (fra)**, Port **8000 / http**,
+env var `DATABASE_URL` (dari dashboard Neon, tombol Copy) dan
+`NODE_ENV=production`. Migrasi TIDAK perlu dijalankan saat deploy —
+tabel sudah ada di Neon sejak 10 Des 2026. Panduan langkah demi langkah
+(termasuk verifikasi): `~/workspace/your_files/panduan-deploy-koyeb-tilawatiku.md`.
+
+**Catatan teknis:** runtime memakai driver HTTP Neon
+(`@neondatabase/serverless` **0.10.4, dipin — jangan naik ke 1.x**,
+lihat `src/lib/db.ts`), bukan TCP `pg`, supaya query jalan lewat HTTPS
+port 443 yang hampir tidak pernah diblokir. Build `next build` lolos
+dengan puncak memori ±500 MB dan server produksi memakai ±115 MB,
+jadi muat di instance nano 512 MB.
+
 ## Deploy gratis (Render + Neon)
+
+> **Status 11 Des 2026: Render TERBLOKIR untuk kita** — Render menolak
+> kartu (verifikasi $1) berkali-kali padahal ada saldo. Pakai Koyeb
+> di atas. Bagian ini disimpan sebagai arsip bila suatu saat Render
+> bisa dipakai lagi.
 
 Tumpukan ini dipilih karena gratis dan boleh dipakai non-komersial:
 

@@ -2,6 +2,7 @@
   "dependencies": {
     "@neon/config": "^1.14.18",
     "@neon/env": "^2.1.21",
+    "@neondatabase/serverless": "0.10.4",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.36.4",
     "next": "14.2.35",
@@ -11,7 +12,6 @@
   },
   "description": "TilawatiKu — aplikasi pendamping guru ngaji Metode Tilawati: kelola santri, jurnal pertemuan, absensi, progres, munaqosyah kenaikan jilid, materi & lagu Rost, rekaman suara santri, dan rekap siap cetak. Bahasa Indonesia.",
   "devDependencies": {
-    "@neondatabase/serverless": "^1.2.2",
     "@types/node": "^22.9.0",
     "@types/pg": "^8.11.10",
     "@types/react": "^18.3.12",
