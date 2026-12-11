@@ -518,6 +518,7 @@ export const CARA_MENYAMPAIKAN: Record<string, string> = {
   "3": "Beri penjelasan/komentar — singkat, jelas, menyenangkan.",
   "4": "Beri penjelasan/komentar — singkat, jelas, menyenangkan.",
   "5": "Beri penjelasan/komentar — singkat, jelas, menyenangkan.",
+  "6": "Guru menyimak bacaan mushaf santri, mengoreksi hukum dan waqaf, lalu memberi catatan lanjut/ulang per halaman.",
 };
 
 /** Target penguasaan (File 8 slide 6). */

@@ -1099,21 +1099,48 @@ function TabMateri() {
   const [pokok, setPokok] = useState<KurikulumRow[]>([]);
   const [rost, setRost] = useState<KurikulumRow[]>([]);
   const [rencanaPaud, setRencanaPaud] = useState<Rencana[]>([]);
+  const [memuat, setMemuat] = useState(true);
+  const [gagal, setGagal] = useState(false);
+  const [cobaLagi, setCobaLagi] = useState(0);
 
+  // Materi dimuat dari server. Kalau gagal (mis. database baru bangun setelah
+  // idle), coba otomatis sekali lagi setelah 4 detik, lalu tampilkan tombol
+  // "Muat ulang" — jangan diam-diam menampilkan tabel kosong.
   useEffect(() => {
-    api<{ kurikulum: KurikulumRow[] }>(`/api/kurikulum?jilid=${jilid}&kategori=pokok_bahasan`)
-      .then((d) => setPokok(d.kurikulum))
-      .catch(() => undefined);
-  }, [jilid]);
-
-  useEffect(() => {
-    api<{ kurikulum: KurikulumRow[] }>("/api/kurikulum?kategori=rost")
-      .then((d) => setRost(d.kurikulum))
-      .catch(() => undefined);
-    api<{ rencana: Rencana[] }>("/api/rencana?jalur=paud")
-      .then((d) => setRencanaPaud(d.rencana))
-      .catch(() => undefined);
-  }, []);
+    let batal = false;
+    setMemuat(true);
+    setGagal(false);
+    const muat = async (ke: number): Promise<void> => {
+      try {
+        const [dPokok, dRost, dPaud] = await Promise.all([
+          api<{ kurikulum: KurikulumRow[] }>(
+            `/api/kurikulum?jilid=${jilid}&kategori=pokok_bahasan`,
+          ),
+          api<{ kurikulum: KurikulumRow[] }>("/api/kurikulum?kategori=rost"),
+          api<{ rencana: Rencana[] }>("/api/rencana?jalur=paud"),
+        ]);
+        if (batal) return;
+        setPokok(dPokok.kurikulum);
+        setRost(dRost.kurikulum);
+        setRencanaPaud(dPaud.rencana);
+        setMemuat(false);
+      } catch {
+        if (batal) return;
+        if (ke < 2) {
+          await new Promise((r) => setTimeout(r, 4000));
+          if (!batal) await muat(ke + 1);
+        } else {
+          setPokok([]);
+          setGagal(true);
+          setMemuat(false);
+        }
+      }
+    };
+    muat(1);
+    return () => {
+      batal = true;
+    };
+  }, [jilid, cobaLagi]);
 
   return (
     <div className="grid gap-6">
@@ -1122,7 +1149,7 @@ function TabMateri() {
         <div className="mb-4 max-w-xs">
           <Field label="Pilih jilid">
             <select className={inputCls} value={jilid} onChange={(e) => setJilid(e.target.value)}>
-              {["1", "2", "3", "4", "5"].map((j) => (
+              {["1", "2", "3", "4", "5", "6"].map((j) => (
                 <option key={j} value={j}>Jilid {j}</option>
               ))}
             </select>
@@ -1132,24 +1159,48 @@ function TabMateri() {
         <p className="mb-3 text-lg text-gray-600">
           Cara menyampaikan: {CARA_MENYAMPAIKAN[jilid]}
         </p>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-lg">
-            <thead>
-              <tr className="border-b text-gray-600">
-                <th className="py-2 pr-2">Pokok bahasan</th>
-                <th className="py-2">Halaman buku</th>
-              </tr>
-            </thead>
-            <tbody>
-              {pokok.map((p) => (
-                <tr key={p.id} className="border-b align-top">
-                  <td className="py-2 pr-2">{p.topik}</td>
-                  <td className="py-2">hal. {p.halaman}</td>
+        {memuat ? (
+          <p className="mb-3 text-lg text-gray-600">Memuat materi...</p>
+        ) : gagal ? (
+          <div className="mb-3 rounded-xl bg-amber-50 px-4 py-3">
+            <p className="text-lg text-gray-700">
+              Materi belum berhasil dimuat. Ketuk tombol di bawah untuk mencoba
+              lagi.
+            </p>
+            <button
+              type="button"
+              onClick={() => setCobaLagi((n) => n + 1)}
+              className="mt-3 rounded-xl bg-brand-600 px-4 py-3 text-lg font-semibold text-white"
+            >
+              Muat ulang
+            </button>
+          </div>
+        ) : jilid === "6" ? (
+          <p className="mb-3 text-lg text-gray-700">
+            Jilid 6 tidak punya pokok bahasan sendiri — santri membaca Al-Qur'an
+            langsung (mushaf pojok standar), dimulai dari juz 1 dan juz-juz
+            pendek, lalu masuk kelompok tadarus per juz.
+          </p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-lg">
+              <thead>
+                <tr className="border-b text-gray-600">
+                  <th className="py-2 pr-2">Pokok bahasan</th>
+                  <th className="py-2">Halaman buku</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {pokok.map((p) => (
+                  <tr key={p.id} className="border-b align-top">
+                    <td className="py-2 pr-2">{p.topik}</td>
+                    <td className="py-2">hal. {p.halaman}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
         <h3 className="mb-2 mt-6 text-xl font-bold">Target penguasaan</h3>
         <ul className="list-disc space-y-1 pl-6 text-lg text-gray-700">
           {TARGET_PENGUASAAN.map((t) => (
@@ -1194,24 +1245,28 @@ function TabMateri() {
         <p className="mb-3 text-lg text-gray-600">
           Lagu Rost memakai 3 nada: datar, naik, turun.
         </p>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-lg">
-            <thead>
-              <tr className="border-b text-gray-600">
-                <th className="py-2 pr-2">Jumlah baris</th>
-                <th className="py-2">Rumus</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rost.map((r) => (
-                <tr key={r.id} className="border-b align-top">
-                  <td className="py-2 pr-2 font-semibold">{r.topik}</td>
-                  <td className="py-2">{r.keterangan}</td>
+        {memuat ? (
+          <p className="mb-3 text-lg text-gray-600">Memuat materi...</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-lg">
+              <thead>
+                <tr className="border-b text-gray-600">
+                  <th className="py-2 pr-2">Jumlah baris</th>
+                  <th className="py-2">Rumus</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {rost.map((r) => (
+                  <tr key={r.id} className="border-b align-top">
+                    <td className="py-2 pr-2 font-semibold">{r.topik}</td>
+                    <td className="py-2">{r.keterangan}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
         <h3 className="mb-2 mt-6 text-xl font-bold">Manfaat menggunakan lagu</h3>
         <ul className="list-disc space-y-1 pl-6 text-lg text-gray-700">
           {TENTANG_ROST.manfaat.map((t) => (
@@ -1269,26 +1324,30 @@ function TabMateri() {
           Pertemuan 21–30: latihan pengucapan 2 huruf dengan nyanyian yang sama.
           Pertemuan 31–40: 2 huruf dengan lagu Rost 3 nada (datar–naik–turun).
         </p>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-lg">
-            <thead>
-              <tr className="border-b text-gray-600">
-                <th className="py-2 pr-2">Ke-</th>
-                <th className="py-2 pr-2">Huruf</th>
-                <th className="py-2">Peraga / buku</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rencanaPaud.map((r) => (
-                <tr key={r.id} className="border-b align-top">
-                  <td className="py-2 pr-2 font-semibold">{r.nomor}</td>
-                  <td className="py-2 pr-2">{r.hurufPaud}</td>
-                  <td className="py-2">Peraga hal. {r.peragaHal} · Buku hal. {r.bukuHal}</td>
+        {memuat ? (
+          <p className="mb-3 text-lg text-gray-600">Memuat materi...</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-lg">
+              <thead>
+                <tr className="border-b text-gray-600">
+                  <th className="py-2 pr-2">Ke-</th>
+                  <th className="py-2 pr-2">Huruf</th>
+                  <th className="py-2">Peraga / buku</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {rencanaPaud.map((r) => (
+                  <tr key={r.id} className="border-b align-top">
+                    <td className="py-2 pr-2 font-semibold">{r.nomor}</td>
+                    <td className="py-2 pr-2">{r.hurufPaud}</td>
+                    <td className="py-2">Peraga hal. {r.peragaHal} · Buku hal. {r.bukuHal}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </Card>
     </div>
   );
